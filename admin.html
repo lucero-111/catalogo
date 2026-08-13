@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cargar productos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Agregar producto</h2>
+
+  <form id="form-producto">
+    <input type="text" id="nombre" placeholder="Nombre del producto" required>
+
+    <select id="categoria" required>
+      <option value="">Elegí categoría</option>
+      <option value="PESCA">PESCA</option>
+      <option value="CAZA">CAZA</option>
+      <option value="CAMPING">CAMPING</option>
+      <option value="REPUESTOS">REPUESTOS</option>
+    </select>
+
+    <input type="text" id="subcategoria" placeholder="Subcategoría (ej: Cañas)" required>
+    <input type="number" id="precio" placeholder="Precio" required>
+
+    <button type="submit">Agregar producto</button>
+  </form>
+
+  <h3>Productos cargados</h3>
+  <div id="lista-admin"></div>
+
+  <button id="btn-conectar">Conectar carpeta (solo la primera vez)</button>
+  <button id="btn-guardar">Guardar cambios</button>
+  <p id="estado-guardado"></p>
+
+  <script src="productos.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

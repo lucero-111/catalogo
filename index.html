@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalogo del local</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Buscador chico arriba -->
+  <input type="text" id="buscador" placeholder="Buscar producto...">
+
+  <!-- Botones grandes de categorías -->
+  <div id="categorias">
+    <button class="btn-categoria" data-categoria="PESCA">PESCA</button>
+    <button class="btn-categoria" data-categoria="CAZA">CAZA</button>
+    <button class="btn-categoria" data-categoria="CAMPING">CAMPING</button>
+    <button class="btn-categoria" data-categoria="REPUESTOS">REPUESTOS</button>
+  </div>
+
+  <!-- Aca van a aparecer los productos -->
+  <div id="resultados">
+    <p>Elegi una categoria o busca un producto</p>
+  </div>
+  
+<script src="productos.js"></script>
+<script src="script.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</body>
+</html>
