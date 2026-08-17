@@ -10,13 +10,23 @@ function guardarEnLocalStorage() {
 }
 
 function mostrarListaAdmin() {
-  listaAdmin.innerHTML = listaProductos.map(p => `
+  listaAdmin.innerHTML = listaProductos.map((p, indice) => `
     <div class="producto">
       <strong>${p.nombre}</strong><br>
       ${p.categoria} — ${p.subcategoria} — $${p.precio.toLocaleString("es-AR")}
+      <button class="btn-eliminar" data-indice="${indice}">Eliminar</button>
     </div>
   `).join("");
 }
+// Escucha clicks en cualquier botón "Eliminar" dentro de la lista
+listaAdmin.addEventListener("click", (evento) => {
+  if (evento.target.classList.contains("btn-eliminar")) {
+    const indice = evento.target.dataset.indice;
+    listaProductos.splice(indice, 1); // saca 1 elemento en esa posición
+    guardarEnLocalStorage();
+    mostrarListaAdmin();
+  }
+});
 
 // Al enviar el formulario
 form.addEventListener("submit", (evento) => {

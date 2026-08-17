@@ -7,9 +7,9 @@ body {
 
 #buscador {
   width: 100%;
-  max-width: 300px;
-  padding: 10px;
-  font-size: 16px;
+  max-width: 500px;      /* antes 300px */
+  padding: 18px;          /* antes 10px */
+  font-size: 22px;        /* antes 16px */
   border-radius: 8px;
   border: 1px solid #ccc;
   display: block;
@@ -20,14 +20,14 @@ body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
-  max-width: 500px;
+  max-width: 700px;       /* antes 500px */
   margin: 0 auto;
 }
 
 .btn-categoria {
-  font-size: 24px;
+  font-size: 32px;        /* antes 24px */
   font-weight: bold;
-  padding: 40px 10px;
+  padding: 60px 10px;     /* antes 40px 10px */
   border: none;
   border-radius: 12px;
   color: white;
@@ -52,4 +52,92 @@ body {
   font-size: 18px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   text-align: left;
+}
+.panel-admin {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.panel-admin h2 {
+  color: #1e88e5;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.panel-admin h3 {
+  color: #333;
+  margin-top: 30px;
+}
+
+#form-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#form-producto input,
+#form-producto select {
+  padding: 14px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#form-producto button {
+  padding: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  background-color: #43a047;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#form-producto button:hover {
+  background-color: #388e3c;
+}
+
+#btn-conectar, #btn-guardar {
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+#btn-conectar {
+  background-color: #fb8c00;
+  color: white;
+}
+
+#btn-guardar {
+  background-color: #1e88e5;
+  color: white;
+}
+
+#estado-guardado {
+  font-weight: bold;
+  margin-top: 10px;
+}
+.btn-eliminar {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-eliminar:hover {
+  background-color: #c62828;
 }

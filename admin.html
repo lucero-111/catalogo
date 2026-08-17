@@ -6,32 +6,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="panel-admin">
 
-  <h2>Agregar producto</h2>
+    <h2>Agregar producto</h2>
 
-  <form id="form-producto">
-    <input type="text" id="nombre" placeholder="Nombre del producto" required>
+    <form id="form-producto">
+      <input type="text" id="nombre" placeholder="Nombre del producto" required>
 
-    <select id="categoria" required>
-      <option value="">Elegí categoría</option>
-      <option value="PESCA">PESCA</option>
-      <option value="CAZA">CAZA</option>
-      <option value="CAMPING">CAMPING</option>
-      <option value="REPUESTOS">REPUESTOS</option>
-    </select>
+      <select id="categoria" required>
+        <option value="">Elegí categoría</option>
+        <option value="PESCA">PESCA</option>
+        <option value="CAZA">CAZA</option>
+        <option value="CAMPING">CAMPING</option>
+        <option value="REPUESTOS">REPUESTOS</option>
+      </select>
 
-    <input type="text" id="subcategoria" placeholder="Subcategoría (ej: Cañas)" required>
-    <input type="number" id="precio" placeholder="Precio" required>
+      <input type="text" id="subcategoria" placeholder="Subcategoría (ej: Cañas)" required>
+      <input type="number" id="precio" placeholder="Precio" required>
 
-    <button type="submit">Agregar producto</button>
-  </form>
+      <button type="submit">Agregar producto</button>
+    </form>
 
-  <h3>Productos cargados</h3>
-  <div id="lista-admin"></div>
+    <h3>Productos cargados</h3>
+    <div id="lista-admin"></div>
 
-  <button id="btn-conectar">Conectar carpeta (solo la primera vez)</button>
-  <button id="btn-guardar">Guardar cambios</button>
-  <p id="estado-guardado"></p>
+    <button id="btn-conectar">Conectar carpeta (solo la primera vez)</button>
+    <button id="btn-guardar">Guardar cambios</button>
+    <p id="estado-guardado"></p>
+
+  </div>
 
   <script src="productos.js"></script>
   <script src="admin.js"></script>
