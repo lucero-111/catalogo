@@ -1,7 +1,5 @@
-// Le ponemos un nombre a esta versión de los archivos guardados
-const CACHE_NAME = "catalogo-v1";
+const CACHE_NAME = "catalogo-v2";
 
-// Lista de archivos que queremos que funcionen offline
 const ARCHIVOS = [
   "index.html",
   "style.css",
@@ -11,7 +9,6 @@ const ARCHIVOS = [
   "icon.svg"
 ];
 
-// Cuando se instala el service worker, guarda una copia de todos los archivos
 self.addEventListener("install", (evento) => {
   evento.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -20,8 +17,37 @@ self.addEventListener("install", (evento) => {
   );
 });
 
-// Cuando la página pide un archivo, primero busca si ya lo tenemos guardado
+// Borra cachés viejas cuando se activa una versión nueva
+self.addEventListener("activate", (evento) => {
+  evento.waitUntil(
+    caches.keys().then((nombres) => {
+      return Promise.all(
+        nombres
+          .filter((nombre) => nombre !== CACHE_NAME)
+          .map((nombre) => caches.delete(nombre))
+      );
+    })
+  );
+});
+
 self.addEventListener("fetch", (evento) => {
+  // Para productos.js: primero internet, y si falla, la copia guardada
+  if (evento.request.url.includes("productos.js")) {
+    evento.respondWith(
+      fetch(evento.request)
+        .then((respuestaFresca) => {
+          // Actualiza la copia guardada con la nueva versión
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(evento.request, respuestaFresca.clone());
+          });
+          return respuestaFresca;
+        })
+        .catch(() => caches.match(evento.request))
+    );
+    return;
+  }
+
+  // Para el resto de los archivos: como antes, primero la copia guardada
   evento.respondWith(
     caches.match(evento.request).then((respuestaGuardada) => {
       return respuestaGuardada || fetch(evento.request);
