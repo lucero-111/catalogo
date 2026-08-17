@@ -1,4 +1,4 @@
-const CACHE_NAME = "catalogo-v2";
+const CACHE_NAME = "catalogo-v3";
 
 const ARCHIVOS = [
   "index.html",
@@ -15,9 +15,9 @@ self.addEventListener("install", (evento) => {
       return cache.addAll(ARCHIVOS);
     })
   );
+  self.skipWaiting(); // <-- nuevo: activa la versión nueva sin esperar
 });
 
-// Borra cachés viejas cuando se activa una versión nueva
 self.addEventListener("activate", (evento) => {
   evento.waitUntil(
     caches.keys().then((nombres) => {
@@ -28,15 +28,14 @@ self.addEventListener("activate", (evento) => {
       );
     })
   );
+  self.clients.claim(); // <-- nuevo: toma control inmediato de las páginas abiertas
 });
 
 self.addEventListener("fetch", (evento) => {
-  // Para productos.js: primero internet, y si falla, la copia guardada
   if (evento.request.url.includes("productos.js")) {
     evento.respondWith(
       fetch(evento.request)
         .then((respuestaFresca) => {
-          // Actualiza la copia guardada con la nueva versión
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(evento.request, respuestaFresca.clone());
           });
@@ -47,7 +46,6 @@ self.addEventListener("fetch", (evento) => {
     return;
   }
 
-  // Para el resto de los archivos: como antes, primero la copia guardada
   evento.respondWith(
     caches.match(evento.request).then((respuestaGuardada) => {
       return respuestaGuardada || fetch(evento.request);

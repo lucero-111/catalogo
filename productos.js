@@ -10,5 +10,11 @@ const productos = [
     "categoria": "PESCA",
     "subcategoria": "cañas",
     "precio": 300000
+  },
+  {
+    "nombre": "casco integral",
+    "categoria": "REPUESTOS",
+    "subcategoria": "motos",
+    "precio": 312000
   }
 ];
