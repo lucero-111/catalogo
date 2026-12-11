@@ -1,52 +1,98 @@
-// Si hay productos guardados en localStorage (cargados desde admin.html), los usamos.
-// Si no hay nada guardado todavía, usamos los de productos.js
-let productosActuales = JSON.parse(localStorage.getItem("productos")) || productos;
+// La lista sale siempre de productos.js (así todos ven la versión subida a GitHub)
+const lista = productos;
 
-// Referencia al contenedor donde mostramos resultados
 const resultados = document.getElementById("resultados");
+const buscador = document.getElementById("buscador");
+const barra = document.getElementById("barra");
+const titulo = document.getElementById("titulo-lista");
+const subcats = document.getElementById("subcategorias");
+const nombresCat = { PESCA: "🎣 Pesca", CAZA: "🎯 Caza", CAMPING: "⛺ Camping", REPUESTOS: "🏍️ Repuestos" };
 
-// Función que dibuja una lista de productos en pantalla
-function mostrarProductos(lista) {
-  if (lista.length === 0) {
-    resultados.innerHTML = "<p>No se encontraron productos</p>";
-    return;
+let categoriaActual = null;
+
+// Saca tildes y mayúsculas para que "bigua" encuentre "Biguá"
+const normal = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const plata = (n) => "$" + n.toLocaleString("es-AR");
+const seguro = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function tarjeta(p, i) {
+  let precios = "";
+  if (p.precio != null) precios += `<div class="precio"><span>Unidad</span><b>${plata(p.precio)}</b></div>`;
+  if (p.precioCaja != null) {
+    const caja = p.unidadesCaja ? `Caja x${p.unidadesCaja}` : "Caja";
+    precios += `<div class="precio caja"><span>${caja}</span><b>${plata(p.precioCaja)}</b></div>`;
   }
-
-  resultados.innerHTML = lista.map(p => `
-    <div class="producto">
-      <strong>${p.nombre}</strong><br>
-      ${p.subcategoria} — $${p.precio.toLocaleString("es-AR")}
-    </div>
-  `).join("");
+  return `
+    <article class="producto cat-${p.categoria}" style="--i:${Math.min(i, 12)}">
+      <span class="etiqueta">${seguro(p.subcategoria)}</span>
+      <h3>${seguro(p.nombre)}</h3>
+      <div class="precios">${precios}</div>
+    </article>`;
 }
 
-// Agarra todos los botones de categoría
-const botones = document.querySelectorAll(".btn-categoria");
+function mostrarProductos(items) {
+  if (items.length === 0) {
+    resultados.innerHTML = `<p class="aviso">No hay productos con ese nombre. Probá con otra palabra.</p>`;
+    return;
+  }
+  resultados.innerHTML = `<div class="grilla">${items.map(tarjeta).join("")}</div>`;
+}
 
-// Le agrega a CADA botón un "escuchador" de clics
-botones.forEach(boton => {
+function abrirCategoria(cat, sub = null) {
+  categoriaActual = cat;
+  document.body.classList.add("viendo-lista");
+  barra.hidden = false;
+  titulo.textContent = nombresCat[cat] || cat;
+
+  const deLaCat = lista.filter((p) => p.categoria === cat);
+  const nombresSub = [...new Set(deLaCat.map((p) => p.subcategoria))];
+  subcats.innerHTML = ["Todo", ...nombresSub].map((s) => {
+    const activo = (s === "Todo" && !sub) || s === sub;
+    return `<button class="chip${activo ? " activo" : ""}" data-sub="${seguro(s)}">${seguro(s)}</button>`;
+  }).join("");
+
+  mostrarProductos(sub ? deLaCat.filter((p) => p.subcategoria === sub) : deLaCat);
+}
+
+function volverAlInicio() {
+  categoriaActual = null;
+  buscador.value = "";
+  document.body.classList.remove("viendo-lista");
+  barra.hidden = true;
+  subcats.innerHTML = "";
+  resultados.innerHTML = `<p class="aviso">Tocá una categoría o escribí lo que buscás</p>`;
+}
+
+document.querySelectorAll(".btn-categoria").forEach((boton) => {
   boton.addEventListener("click", () => {
-    const categoriaElegida = boton.dataset.categoria;
-    const filtrados = productosActuales.filter(p => p.categoria === categoriaElegida);
-    mostrarProductos(filtrados);
+    buscador.value = "";
+    abrirCategoria(boton.dataset.categoria);
   });
 });
 
-// Referencia al buscador
-const buscador = document.getElementById("buscador");
+subcats.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  abrirCategoria(categoriaActual, chip.dataset.sub === "Todo" ? null : chip.dataset.sub);
+});
 
-// Escucha cada vez que el usuario escribe algo
+document.getElementById("btn-volver").addEventListener("click", volverAlInicio);
+
 buscador.addEventListener("input", () => {
-  const texto = buscador.value.toLowerCase().trim();
+  const texto = normal(buscador.value.trim());
+  if (texto === "") return volverAlInicio();
 
-  if (texto === "") {
-    resultados.innerHTML = "<p>Elegí una categoría o buscá un producto</p>";
-    return;
-  }
+  document.body.classList.add("viendo-lista");
+  barra.hidden = false;
+  subcats.innerHTML = "";
+  categoriaActual = null;
 
-  const filtrados = productosActuales.filter(p =>
-    p.nombre.toLowerCase().includes(texto)
-  );
-
-  mostrarProductos(filtrados);
+  // Busca todas las palabras escritas, en cualquier orden
+  const palabras = texto.split(/\s+/);
+  const encontrados = lista.filter((p) => {
+    const t = normal(p.nombre + " " + p.subcategoria);
+    return palabras.every((w) => t.includes(w));
+  });
+  titulo.textContent = `${encontrados.length} resultado${encontrados.length === 1 ? "" : "s"}`;
+  mostrarProductos(encontrados);
 });

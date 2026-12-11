@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cargar productos</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,18 +22,30 @@
         <option value="REPUESTOS">REPUESTOS</option>
       </select>
 
-      <input type="text" id="subcategoria" placeholder="Subcategoría (ej: Cañas)" required>
-      <input type="number" id="precio" placeholder="Precio" required>
+      <input type="text" id="subcategoria" list="sugerencias-sub" placeholder="Subcategoría (ej: cañas)" required>
+      <datalist id="sugerencias-sub"></datalist>
+
+      <label class="campo">Precio por unidad
+        <input type="number" id="precio" placeholder="Dejalo vacío si solo se vende por caja" min="0">
+      </label>
+      <label class="campo">Precio por caja (opcional)
+        <input type="number" id="precioCaja" placeholder="Solo si se vende por caja" min="0">
+      </label>
+      <label class="campo">Unidades por caja (opcional)
+        <input type="number" id="unidadesCaja" placeholder="Ej: 100" min="1">
+      </label>
 
       <button type="submit">Agregar producto</button>
     </form>
 
-    <h3>Productos cargados</h3>
-    <div id="lista-admin"></div>
-
+    <h3>Guardar cambios</h3>
     <button id="btn-conectar">Conectar carpeta (solo la primera vez)</button>
     <button id="btn-guardar">Guardar cambios</button>
     <p id="estado-guardado"></p>
+
+    <h3>Productos cargados <span id="contador"></span></h3>
+    <input type="search" id="filtro-admin" placeholder="Buscar para editar o eliminar…">
+    <div id="lista-admin"></div>
 
   </div>
 

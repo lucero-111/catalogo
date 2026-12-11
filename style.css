@@ -1,58 +1,175 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
-  background-color: #f5f5f5;
+:root {
+  --agua: #1d6a8c;
+  --agua-oscuro: #134a63;
+  --fondo: #eaf2f0;
+  --tinta: #1b2b26;
+  --suave: #5b6f68;
+  --pesca: #1d6a8c;
+  --caza: #7a4e2d;
+  --camping: #4c7a34;
+  --repuestos: #d9731f;
 }
 
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--tinta);
+}
+
+/* ---------- Cabecera con ola ---------- */
+#cabecera {
+  position: relative;
+  background: var(--agua-oscuro);
+  color: white;
+  text-align: center;
+  padding: 28px 16px 46px;
+}
+#cabecera h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; }
+#cabecera p { margin: 6px 0 0; font-size: 18px; opacity: 0.85; }
+.ola {
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100%; height: 30px;
+  fill: var(--fondo);
+}
+
+main { padding: 0 16px 40px; max-width: 900px; margin: 0 auto; }
+
+/* ---------- Buscador ---------- */
 #buscador {
   width: 100%;
-  max-width: 500px;      /* antes 300px */
-  padding: 18px;          /* antes 10px */
-  font-size: 22px;        /* antes 16px */
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  max-width: 560px;
+  padding: 18px;
+  font-size: 22px;
+  border-radius: 12px;
+  border: 2px solid #b9cdc7;
   display: block;
-  margin: 0 auto 30px auto;
+  margin: 8px auto 24px;
+  background: white;
 }
+#buscador:focus { outline: none; border-color: var(--agua); }
 
+/* ---------- Categorías ---------- */
 #categorias {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 700px;       /* antes 500px */
+  gap: 14px;
+  max-width: 700px;
   margin: 0 auto;
 }
-
 .btn-categoria {
-  font-size: 32px;        /* antes 24px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
   font-weight: bold;
-  padding: 60px 10px;     /* antes 40px 10px */
+  padding: 36px 10px;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
   color: white;
   cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s, box-shadow 0.12s;
+  animation: entrada 0.5s ease-out backwards;
+}
+.btn-categoria:nth-child(2) { animation-delay: 0.08s; }
+.btn-categoria:nth-child(3) { animation-delay: 0.16s; }
+.btn-categoria:nth-child(4) { animation-delay: 0.24s; }
+.btn-categoria:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22); }
+.icono { font-size: 54px; line-height: 1; }
+
+[data-categoria="PESCA"] { background-color: var(--pesca); }
+[data-categoria="CAZA"] { background-color: var(--caza); }
+[data-categoria="CAMPING"] { background-color: var(--camping); }
+[data-categoria="REPUESTOS"] { background-color: var(--repuestos); }
+
+/* Al ver una lista, las categorías se achican en una fila */
+.viendo-lista #categorias { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.viendo-lista .btn-categoria { flex-direction: row; justify-content: center; font-size: 16px; padding: 12px 4px; gap: 6px; box-shadow: none; animation: none; }
+.viendo-lista .icono { font-size: 22px; }
+
+/* ---------- Barra de lista y subcategorías ---------- */
+#barra { display: flex; align-items: center; gap: 14px; margin: 22px 0 10px; }
+#barra[hidden] { display: none; }
+#barra h2 { margin: 0; font-size: 26px; }
+#btn-volver {
+  font-size: 18px; font-weight: bold;
+  padding: 10px 16px;
+  border: 2px solid var(--agua);
+  background: white; color: var(--agua);
+  border-radius: 10px; cursor: pointer;
 }
 
-#resultados {
-  margin-top: 30px;
-  text-align: center;
-  font-size: 18px;
+#subcategorias { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chip {
+  font-size: 17px;
+  padding: 9px 16px;
+  border: 2px solid #b9cdc7;
+  background: white; color: var(--tinta);
+  border-radius: 999px; cursor: pointer;
 }
-[data-categoria="PESCA"] { background-color: #1e88e5; }
-[data-categoria="CAZA"] { background-color: #6d4c41; }
-[data-categoria="CAMPING"] { background-color: #43a047; }
-[data-categoria="REPUESTOS"] { background-color: #fb8c00; }
+.chip.activo { background: var(--agua-oscuro); border-color: var(--agua-oscuro); color: white; font-weight: bold; }
+
+/* ---------- Productos en dos columnas ---------- */
+#resultados { margin-top: 14px; }
+.aviso { text-align: center; font-size: 20px; color: var(--suave); padding: 20px 10px; }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
 .producto {
-  background-color: white;
-  border-radius: 10px;
-  padding: 15px 20px;
-  margin: 10px auto;
-  max-width: 500px;
-  font-size: 18px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  text-align: left;
+  background: white;
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  border-top: 5px solid var(--agua);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: entrada 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 0.03s);
 }
+.producto.cat-PESCA { border-top-color: var(--pesca); }
+.producto.cat-CAZA { border-top-color: var(--caza); }
+.producto.cat-CAMPING { border-top-color: var(--camping); }
+.producto.cat-REPUESTOS { border-top-color: var(--repuestos); }
+
+.producto h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.etiqueta { font-size: 14px; color: var(--suave); }
+
+.precios { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+.precio { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.precio span { font-size: 15px; color: var(--suave); }
+.precio b { font-size: 22px; }
+.precio.caja { border-top: 1px dashed #c9d8d3; padding-top: 4px; }
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 420px) {
+  .grilla { gap: 8px; }
+  .producto { padding: 12px 10px; }
+  .producto h3 { font-size: 16px; }
+  .precio b { font-size: 19px; }
+  .viendo-lista .btn-categoria { font-size: 14px; }
+  .viendo-lista .icono { display: none; }
+}
+@media (min-width: 760px) {
+  .grilla { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Panel de administración (sin cambios) ---------- */
 .panel-admin {
   max-width: 600px;
   margin: 30px auto;
@@ -61,83 +178,38 @@ body {
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
-
-.panel-admin h2 {
-  color: #1e88e5;
-  font-size: 28px;
-  margin-bottom: 20px;
-}
-
-.panel-admin h3 {
-  color: #333;
-  margin-top: 30px;
-}
-
-#form-producto {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
+.panel-admin h2 { color: #1e88e5; font-size: 28px; margin-bottom: 20px; }
+.panel-admin h3 { color: #333; margin-top: 30px; }
+#form-producto { display: flex; flex-direction: column; gap: 15px; }
 #form-producto input,
-#form-producto select {
-  padding: 14px;
-  font-size: 18px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-
+#form-producto select { padding: 14px; font-size: 18px; border-radius: 8px; border: 1px solid #ccc; }
 #form-producto button {
-  padding: 16px;
-  font-size: 18px;
-  font-weight: bold;
-  background-color: #43a047;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  padding: 16px; font-size: 18px; font-weight: bold;
+  background-color: #43a047; color: white;
+  border: none; border-radius: 8px; cursor: pointer;
 }
-
-#form-producto button:hover {
-  background-color: #388e3c;
-}
-
+#form-producto button:hover { background-color: #388e3c; }
 #btn-conectar, #btn-guardar {
-  padding: 14px 20px;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-right: 10px;
-  margin-top: 10px;
+  padding: 14px 20px; font-size: 16px; font-weight: bold;
+  border: none; border-radius: 8px; cursor: pointer;
+  margin-right: 10px; margin-top: 10px;
 }
-
-#btn-conectar {
-  background-color: #fb8c00;
-  color: white;
-}
-
-#btn-guardar {
-  background-color: #1e88e5;
-  color: white;
-}
-
-#estado-guardado {
-  font-weight: bold;
-  margin-top: 10px;
-}
+#btn-conectar { background-color: #fb8c00; color: white; }
+#btn-guardar { background-color: #1e88e5; color: white; }
+#estado-guardado { font-weight: bold; margin-top: 10px; }
 .btn-eliminar {
-  background-color: #e53935;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-  margin-left: 10px;
-  cursor: pointer;
-  font-size: 14px;
+  background-color: #e53935; color: white;
+  border: none; border-radius: 6px;
+  padding: 6px 12px; margin-left: 10px;
+  cursor: pointer; font-size: 14px;
 }
+.btn-eliminar:hover { background-color: #c62828; }
 
-.btn-eliminar:hover {
-  background-color: #c62828;
-}
+/* ---------- Admin: lista editable ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 16px; color: #333; }
+#filtro-admin { width: 100%; padding: 14px; font-size: 18px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 12px; }
+.item-admin { padding: 12px 0; border-bottom: 1px solid #e3e8e6; display: flex; flex-direction: column; gap: 4px; }
+.item-admin small { color: #5b6f68; }
+.fila-precios { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+.fila-precios label { display: flex; align-items: center; gap: 4px; font-size: 16px; }
+.fila-precios input { width: 100px; padding: 8px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; }
